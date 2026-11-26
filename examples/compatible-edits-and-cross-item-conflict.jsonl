@@ -1,0 +1,15 @@
+{"at":0,"kind":"seed","record":{"rev":1,"items":[{"id":"client","path":"/use","attributes":{"protocol":"p1","target":"api"}},{"id":"api","path":"/api","attributes":{"protocol":"p1"}}]}}
+{"at":0,"kind":"env","record":{"name":"a","protocols":["p1","p2"]}}
+{"at":1,"kind":"edit","record":{"id":"mv","base":1,"ops":[{"op":"move","item":"api","value":"/main"}]}}
+{"at":2,"kind":"edit","record":{"id":"label","base":1,"ops":[{"op":"set","item":"api","field":"note","value":"stable"}]}}
+{"at":3,"kind":"accept","record":{"id":"mv","new_rev":2}}
+{"at":4,"kind":"accept","record":{"id":"label","new_rev":3}}
+{"at":5,"kind":"edit","record":{"id":"protocol","base":3,"ops":[{"op":"set","item":"api","field":"protocol","value":"p2"}]}}
+{"at":6,"kind":"accept","record":{"id":"protocol","new_rev":4}}
+{"at":7,"kind":"offer","record":{"env":"a","rev":4}}
+{"at":8,"kind":"inspect","record":{"id":"protocol"}}
+{"at":9,"kind":"edit","record":{"id":"a","base":3,"ops":[{"op":"set","item":"api","field":"note","value":"left"}]}}
+{"at":9,"kind":"edit","record":{"id":"b","base":3,"ops":[{"op":"set","item":"api","field":"note","value":"right"}]}}
+{"at":10,"kind":"accept","record":{"id":"a","new_rev":5}}
+{"at":11,"kind":"accept","record":{"id":"b","new_rev":6}}
+{"at":12,"kind":"resolve","record":{"id":"b","against":["a","b"],"rev":5,"item":"api","field":"note","value":"right"}}
